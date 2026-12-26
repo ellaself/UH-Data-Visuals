@@ -8,7 +8,7 @@ alias deactivate 'test $?_OLD_VIRTUAL_PATH != 0 && setenv PATH "$_OLD_VIRTUAL_PA
 # Unset irrelevant variables.
 deactivate nondestructive
 
-setenv VIRTUAL_ENV "/Users/ellaself/Desktop/UH-Energy-Explorer/.venv"
+setenv VIRTUAL_ENV "/Users/ellaself/Documents/GitHub/UH-Data-Visuals/UH-Energy-Explorer/.venv"
 
 set _OLD_VIRTUAL_PATH="$PATH"
 setenv PATH "$VIRTUAL_ENV/bin:$PATH"

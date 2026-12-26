@@ -8,6 +8,7 @@ Black-background interactive Streamlit dashboard for the provided University of 
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+python -m pip install pandas plotly dash openpyxl
 streamlit run app.py
 ```
 

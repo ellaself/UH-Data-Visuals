@@ -28,7 +28,6 @@ DATA_PATH = (
 
 app = Dash(__name__, assets_folder="style")
 app.title = "UH Systems Data Energy Reports"
-
 server = app.server
 
 # --------------------------------------------------
@@ -40,7 +39,6 @@ def load_data(path):
         path,
         sheet_name="Sheet1"
     )
-
 
 try:
     raw = load_data(DATA_PATH)
@@ -114,10 +112,6 @@ if long.empty:
         "No numeric observations were found."
     )
 
-# --------------------------------------------------
-# DEFAULT VALUES
-# --------------------------------------------------
-
 metrics = sorted(
     long["Type"].unique()
 )
@@ -145,13 +139,13 @@ default_campuses = [
 ]
 
 colors = [
-    "#85b5a2",
+    "#22b278",
     "#357d34",
-    "#8b9fbc",
+    "#78a3e2",
     "#142dba",
     "#5931dd",
     "#0f6a0c",
-    "#a0a9ac"
+    "#87c9df"
 ]
 
 color_map = {
@@ -159,10 +153,7 @@ color_map = {
     for i, campus in enumerate(campuses)
 }
 
-# --------------------------------------------------
-# APPLICATION LAYOUT
-# --------------------------------------------------
-
+#layout 
 app.layout = html.Div(
     className="app-container",
     children=[
@@ -176,7 +167,14 @@ app.layout = html.Div(
                     "UH SYSTEMS DATA ENERGY REPORTS",
                     className="sidebar-brand"
                 ),
-
+             
+                html.Div(
+                    "──",
+                    style={
+                        "color": "#868c91",
+                    }
+                ),
+                
                 html.Label(
                     "Energy measurement",
                     className="control-label"
@@ -184,6 +182,7 @@ app.layout = html.Div(
 
                 dcc.Dropdown(
                     id="metric-select",
+                    className="metric-dropdown",
                     options=[
                         {"label": m, "value": m}
                         for m in metrics
@@ -221,8 +220,14 @@ app.layout = html.Div(
                     value=[0, len(years) - 1],
                     step=1,
                     marks={
-                        i: str(year)
-                        for i, year in enumerate(years)
+                        0: {
+                            "label": str(years[0]),
+                            "style": {"color": "#aeb3b8", "paddingLeft": "15px"}
+                        },
+                        len(years) - 1: {
+                            "label": str(years[-1]),
+                            "style": {"color": "#aeb3b8", "paddingRight": "15px"}
+                        }
                     },
                     allowCross=False
                 ),
@@ -239,7 +244,7 @@ app.layout = html.Div(
             ]
         ),
 
-        # MAIN CONTENT
+        # main content  
         html.Main(
             className="main-content",
             children=[
@@ -252,12 +257,19 @@ app.layout = html.Div(
                 html.H1(
                     "Energy Across Campuses"
                 ),
-
+ 
                 html.P(
                     "Explore electricity use, generation "
                     "and cost across the University of "
                     "Hawaiʻi system.",
                     className="description"
+                ),
+               
+                html.Div(
+                    " ",
+                    style={
+                        "color": "#868c91",
+                    }
                 ),
 
                 html.Div(
@@ -301,6 +313,14 @@ app.layout = html.Div(
                                 html.H3(
                                     "Select Campuses"
                                 ),
+                                
+                                html.Div(
+                                    "──",
+                                    style={
+                                        "color": "#868c91",
+                                        "margin-bottom": 7
+                                    }
+                                ),
 
                                 dcc.Checklist(
                                     id="campus-select",
@@ -319,7 +339,7 @@ app.layout = html.Div(
                     ]
                 ),
 
-                # UNDERLYING DATA
+                # data 
                 html.Details(
                     className="data-details",
                     children=[
@@ -338,9 +358,7 @@ app.layout = html.Div(
     ]
 )
 
-# --------------------------------------------------
-# FILTER DATA
-# --------------------------------------------------
+# Data Filters 
 
 def filter_data(metric, selected, year_range):
 
@@ -372,10 +390,8 @@ def filter_data(metric, selected, year_range):
 
     return view, years
 
-# --------------------------------------------------
-# INTERACTIVE CHART CALLBACK
-# --------------------------------------------------
 
+# interactive chart callback 
 @callback(
     Output("energy-graph", "figure"),
     Output("graph-title", "children"),
@@ -567,10 +583,6 @@ def export_csv(
         "uh_energy_filtered.csv",
         index=False
     )
-
-# --------------------------------------------------
-# RUN APPLICATION
-# --------------------------------------------------
 
 if __name__ == "__main__":
     app.run(debug=True)

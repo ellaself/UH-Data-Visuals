@@ -7,7 +7,7 @@
     --border: #34383c;
     --text: #e8e8e6;
     --muted: #aeb3b8;
-    --accent: #85b5a2;
+    --accent: #499073;
 }
 
 * {
@@ -47,6 +47,31 @@ body {
     margin: 28px 0 12px;
     font-size: 13px;
     color: var(--muted);
+    background: var(--surface);
+}
+
+.metric-dropdown {
+    width: 100%;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+/* Energy measurement dropdown menu */
+.dash-dropdown-content,
+.dash-dropdown-content * {
+    background-color: var(--background) !important;
+    color: var(--text) !important;
+    border-color: var(--border) !important;
+}
+
+/* Hover effect */
+.dash-dropdown-content .dash-dropdown-option:hover,
+.dash-dropdown-content .dash-dropdown-option:hover * {
+    background-color: var(--surface) !important;
+}
+
+/* Selected option */
+.dash-dropdown-content .selected span {
+    color: var(--accent) !important;
 }
 
 .main-content {
@@ -104,9 +129,9 @@ h3 {
 .campus-checklist label {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 13px;
     margin-bottom: 16px;
-    font-size: 13px;
+    font-size: 20px;
 }
 
 input[type="checkbox"],
@@ -219,4 +244,11 @@ input[type="radio"] {
     .main-content {
         padding: 30px 20px;
     }
+}
+
+[popover],
+[popover] * {
+    background-color: #0b0c0e !important;
+    color: #e8e8e6 !important;
+    border-color: #34383c !important;
 }
