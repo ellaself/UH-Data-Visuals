@@ -255,7 +255,7 @@ app.layout = html.Div(
                 ),
 
                 html.H1(
-                    "Energy Across Campuses"
+                    "Energy Reporting Across UH Campuses"
                 ),
  
                 html.P(
