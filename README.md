@@ -1,10 +1,3 @@
-
-
-# UH Energy Data Explorer
-
-Black-background interactive Streamlit dashboard for the provided University of Hawaiʻi energy workbook.
-
-
 # UH Energy Explorer
 
 An interactive energy analytics dashboard designed to support sustainability reporting and energy data analysis across the University of Hawaiʻi System.
